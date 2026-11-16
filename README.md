@@ -2,7 +2,7 @@
 
 A reusable Terraform module that creates an Ubuntu Linux VM in an existing Azure subnet, assigns it a public IP address, attaches an NSG, and installs Apache with a simple "Hello from Terraform!" page.
 
-The VM size is fixed to `Standard_D2s_v7`. Confirm its availability and cost in the target Azure region and subscription before deployment.
+The VM size is fixed to `Standard_D2s_v7` and uses the Ubuntu 22.04 Gen2 image (`22_04-lts-gen2`) required by that size. Confirm size availability and cost in the target Azure region and subscription before deployment.
 
 The module does not create a resource group, virtual network, or subnet, and it does not configure a Terraform backend or Azure RBAC roles. The calling configuration is responsible for those concerns.
 
@@ -32,7 +32,7 @@ The calling root configuration must configure the AzureRM provider, authenticati
 
 ## Usage
 
-This module is intended to be composed with the network module. Both `v0.2.0` references below are published tags.
+This module is intended to be composed with the network module. The `v0.2.0` network and `v0.2.1` webserver references below are published tags.
 
 ```hcl
 module "network" {
@@ -47,7 +47,7 @@ module "network" {
 }
 
 module "webserver" {
-  source = "git::https://github.com/Terraformcristianrdgzzz/terraform-module-azurerm-linux-webserver.git?ref=v0.2.0"
+  source = "git::https://github.com/Terraformcristianrdgzzz/terraform-module-azurerm-linux-webserver.git?ref=v0.2.1"
 
   resource_group_name  = "rg-terraformdeployments-stage"
   location             = "East US"
@@ -70,7 +70,7 @@ Replace the example username, SSH public key path, address ranges, names, and VM
 ## Examples and tests
 
 - [`examples/basic`](./examples/basic) shows how to call this module using an existing subnet. Its README explains how to plan it against Azure.
-- [`tests/webserver.tftest.hcl`](./tests/webserver.tftest.hcl) checks outputs, SSH's closed-by-default behavior, and SSH CIDR validation using a mocked AzureRM provider. Tests do not create Azure resources.
+- [`tests/webserver.tftest.hcl`](./tests/webserver.tftest.hcl) checks outputs, the Ubuntu Gen2 image SKU, SSH's closed-by-default behavior, and SSH CIDR validation using a mocked AzureRM provider. Tests do not create Azure resources.
 - Resource lifecycle preconditions and postconditions check VM network security association, HTTP access, public IP allocation, VM size, and disabled password authentication.
 
 Run the unit tests with Terraform 1.7.0 or later:

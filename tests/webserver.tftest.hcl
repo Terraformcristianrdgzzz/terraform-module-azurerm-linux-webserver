@@ -85,6 +85,11 @@ run "webserver_outputs_and_ssh_closed_by_default" {
   }
 
   assert {
+    condition     = azurerm_linux_virtual_machine.webserver.source_image_reference[0].sku == "22_04-lts-gen2"
+    error_message = "The VM must use the Ubuntu Gen2 image supported by its VM size."
+  }
+
+  assert {
     condition     = length(azurerm_network_security_rule.ssh) == 0
     error_message = "SSH ingress must be disabled when no trusted CIDR is configured."
   }

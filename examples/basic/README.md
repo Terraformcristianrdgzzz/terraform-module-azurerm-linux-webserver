@@ -11,4 +11,4 @@ terraform validate
 terraform plan
 ```
 
-Review the plan and VM cost before applying. The VM size is fixed to `Standard_D2s_v7`; check its availability in the selected region.
+Review the plan and VM cost before applying. The VM size is fixed to `Standard_D2s_v7` and uses the Ubuntu 22.04 Gen2 image; check the size's availability in the selected region.
